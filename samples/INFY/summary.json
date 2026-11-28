@@ -1,0 +1,137 @@
+{
+  "company": "Infosys Limited",
+  "scrip_code": "",
+  "nse_symbol": "INFY",
+  "quarter": "Q2 FY27",
+  "call_date": "2026-10-23",
+  "source": "local",
+  "source_url": "",
+  "tldr": [
+    "Q2 FY27 constant currency revenue grew 1.5% YoY and 1.2% QoQ to $5,145 million.",
+    "AI revenue reached 10.5% of total revenue, growing 29% sequentially.",
+    "Large deal TCV was strong at $5.2 billion (62% net new), including a $2 billion+ 7-year net new mega deal and a $1 billion renewal.",
+    "Operating margin remained stable at 21.0%; Free Cash Flow was robust at $928 million (113% of net profit).",
+    "FY27 CC revenue growth guidance revised down to 1%-2% YoY (from 1.5%-3%), while operating margin guidance was maintained at 20%-22%."
+  ],
+  "management_commentary": [
+    "Q2 performance was softer than expected due to lower volumes, pricing pressures from competitive intensity, and subdued discretionary spend in Retail and Hi-Tech.",
+    "Management highlighted robust traction in AI services driven by the Topaz Fabric and its 6-dimension Hexagon strategy.",
+    "Infosys is maintaining strict economic discipline, choosing not to pursue contracts that do not meet its return guidelines (e.g., European manufacturing client).",
+    "Headcount expanded by 4,400 net in Q2, with 13,000 freshers hired in H1 against a full-year target of approximately 20,000."
+  ],
+  "guidance": [
+    "FY27 CC Revenue Growth Guidance: Revised to 1% - 2% YoY (from 1.5% - 3.0%).",
+    "FY27 Operating Margin Guidance: Maintained at 20% - 22%.",
+    "FY27 Effective Tax Rate: Expected to be between 29% and 30%.",
+    "Fresher Hiring Target: ~20,000 for FY27 (~13,000 hired in H1).",
+    "Net New Mega Deal ($2bn+): Expected to start transition late Q4 FY27 and contribute >1% revenue growth in FY28."
+  ],
+  "segment_performance": [
+    {
+      "segment": "Financial Services",
+      "notes": "Robust deal wins of over $3.5 bn in Q2. Strong momentum across regional/global banks, payments, capital markets, and Europe. Mortgage seeing slowdown due to rate hike expectations. Expected to grow above company average in FY27."
+    },
+    {
+      "segment": "Manufacturing",
+      "notes": "Facing near-term pressures including lower revenues from a large European client deal not pursued. Geopolitics, tariffs, and inflation constraining discretionary spend."
+    },
+    {
+      "segment": "EURS (Energy, Utilities, Resources & Services)",
+      "notes": "Stable demand driven by cost optimization, core modernization, and AI transformation. Large deal pipeline expanded significantly. Expected to grow above company average in FY27."
+    },
+    {
+      "segment": "Retail",
+      "notes": "Sequential weakness driven by lower third-party revenues and soft consumer demand leading to client ramp-downs. Logistics and Consumer Tech most impacted."
+    },
+    {
+      "segment": "Communications",
+      "notes": "Challenging demand environment with strict discretionary spend controls and pricing/delivery model pressure from AI productivity expectations."
+    },
+    {
+      "segment": "Hi-Tech",
+      "notes": "Impacted by reduced third-party revenues and client-specific budget cuts/ramp-downs in the US."
+    }
+  ],
+  "key_metrics": [
+    {
+      "metric": "Q2 FY27 Revenue",
+      "value": "$5,145 mn",
+      "context": "+1.2% QoQ CC, +1.5% YoY CC"
+    },
+    {
+      "metric": "AI Revenue Share",
+      "value": "10.5%",
+      "context": "Grew 29% QoQ sequentially (was 8.2% in Q1 FY27)"
+    },
+    {
+      "metric": "Operating Margin",
+      "value": "21.0%",
+      "context": "-0.1% QoQ; midpoint of guided 20%-22% range"
+    },
+    {
+      "metric": "Large Deal TCV",
+      "value": "$5.2 bn",
+      "context": "19 large deals; 62% net new; includes 2 mega deals"
+    },
+    {
+      "metric": "Free Cash Flow",
+      "value": "$928 mn",
+      "context": "113% of Net Profit"
+    },
+    {
+      "metric": "EPS",
+      "value": "₹19.32",
+      "context": "+8.7% YoY"
+    },
+    {
+      "metric": "Interim Dividend",
+      "value": "₹26 per share",
+      "context": "+13% YoY"
+    },
+    {
+      "metric": "Headcount",
+      "value": "Net increase of ~4,400",
+      "context": "Total attrition at 12.7% (vs 13.0% in Q1 FY27)"
+    },
+    {
+      "metric": "Utilization",
+      "value": "85.4%",
+      "context": "Including trainees (+0.5% QoQ); 81.9% excluding trainees"
+    },
+    {
+      "metric": "DSO",
+      "value": "64 days",
+      "context": "Down 7 days YoY"
+    }
+  ],
+  "notable_qa": [
+    {
+      "question": "Why was full-year revenue guidance narrowed/lowered to 1%-2% CC?",
+      "answer": "Softer Q2 volumes, lower pricing realization due to intense competitive pricing pressure/ask for productivity, and weak discretionary spend in Retail and Hi-Tech. Offshoring shift and walking away from an unprofitable European deal also dragged growth by ~1.8%-2.0%.",
+      "asked_by": "Meghna Sen (CNBC-TV18) / Mansee Dave (ET Now) / Bryan Bergin (TD Cowen)"
+    },
+    {
+      "question": "Can management share details on the $2 billion+ net new mega deal?",
+      "answer": "It is a 7-year net new financial services business transformation deal underpinned by AI. Transition starts late Q4 FY27, with no asset takeover and some people takeover. It will add over 1% revenue growth in FY28.",
+      "asked_by": "Surendra Goyal (Citi)"
+    },
+    {
+      "question": "Is AI productivity causing structural deflation in the legacy IT portfolio?",
+      "answer": "AI productivity requests do create price compression, but this impact is finite per contract cycle. Conversely, AI revenue growth (now 10.5%, growing 29% QoQ) represents secular long-term net new demand.",
+      "asked_by": "Vibhor Singhal (Nuvama) / Haripriya Suresh (Reuters)"
+    },
+    {
+      "question": "How are margins expected to hold up in H2 FY27 given wage hikes?",
+      "answer": "H2 will face headwinds from wage hikes (Oct 26 and Jan 27), seasonal furloughs/fewer working days, deal ramp-ups, and acquisition amortization. These will be partially offset by operational levers under Project Maximus.",
+      "asked_by": "Jonathan Lee (Guggenheim) / Meghna Sen (CNBC-TV18)"
+    }
+  ],
+  "risks": [
+    "Macroeconomic uncertainties including high interest rates, inflation, Middle East geopolitical conflict, and potential tariffs constraining client discretionary spend.",
+    "Heightened pricing competition and clients demanding higher AI-led productivity pass-throughs.",
+    "Weakness and client-specific budget cuts in Retail and Hi-Tech segments.",
+    "Margin headwinds in H2 FY27 from wage hikes, seasonal furloughs, and deal transition costs."
+  ],
+  "sentiment_score": 0.55,
+  "markdown_summary": "## TL;DR\n- **Revenue Growth**: Q2 FY27 constant currency revenue grew **1.5% YoY** and **1.2% QoQ** to $5,145 million.\n- **AI Momentum**: AI revenue rose to **10.5% of total revenue**, registering a strong **29% QoQ** growth.\n- **Large Deals**: TCV reached **$5.2 billion** (62% net new), supported by a 7-year **$2 billion+ net new mega deal** and a **$1 billion renewal**.\n- **Profitability**: Operating margin held stable at **21.0%**; Free Cash Flow was robust at **$928 million**.\n- **Guidance Update**: FY27 CC revenue growth guidance revised to **1.0% - 2.0% YoY** (from 1.5% - 3.0%); operating margin guidance maintained at **20.0% - 22.0%**.\n\n## Management Commentary\n- **Demand Environment**: Client spending remains cautious due to geopolitical tensions, interest rate uncertainty, and inflation. Lower discretionary spend led to a softer Q2 volume performance.\n- **Competitive & Pricing Dynamics**: Pricing expansion expected earlier in the year did not materialize due to competitive intensity and client expectations around AI productivity sharing.\n- **Strategic Discipline**: Infosys reiterated its commitment to economic return guidelines, choosing to walk away from deals that fail to meet return thresholds (e.g., European manufacturing client).\n- **Talent & Hiring**: Net headcount increased by 4,400 in Q2. Infosys hired ~13,000 freshers in H1 toward its full-year target of ~20,000. Compensation hikes take effect in October 2026 and January 2027.\n\n## Guidance & Outlook\n- **FY27 Revenue Guidance**: **1.0% to 2.0% YoY** in constant currency terms.\n- **FY27 Operating Margin Guidance**: **20.0% to 22.0%**.\n- **Tax Rate**: Effective tax rate for FY27 expected between **29.0% and 30.0%**.\n- **FY28 Growth Visibility**: The $2bn+ net new mega deal starting late Q4 FY27 will contribute **>1.0% revenue growth** in FY28.\n\n## Segment Performance\n- **Financial Services**: Strong growth with deal TCV > $3.5 bn. Momentum across banking, cards, and Europe; mortgage expected to slow.\n- **Manufacturing**: Near-term weakness due to lower revenue from a non-pursued European client deal and macro uncertainties.\n- **EURS**: Stable demand led by cost optimization, core modernization, and AI initiatives. Deal pipeline expanded significantly.\n- **Retail**: Impacted sequentially by lower third-party revenues and soft consumer demand causing client ramp-downs.\n- **Communications**: Soft demand with clients keeping tight control over discretionary spend.\n- **Hi-Tech**: Dragged by lower third-party revenues and client-specific budget cuts in North America.\n\n## Key Numbers\n- **Quarterly Revenue**: $5,145 million (+1.2% QoQ CC, +1.5% YoY CC)\n- **Operating Margin**: 21.0% (-0.1% QoQ)\n- **Large Deal TCV**: $5.2 billion (62% net new, 19 deals)\n- **Free Cash Flow**: $928 million (113% of Net Profit)\n- **Diluted EPS**: ₹19.32 (+8.7% YoY)\n- **Interim Dividend**: ₹26 per share (+13% YoY)\n- **Attrition Rate**: 12.7% (down from 13.0% in Q1 FY27)\n- **Utilization**: 85.4% including trainees (81.9% excluding trainees)\n\n## Notable Q&A\n- **Guidance Cut Context**: Management noted that softer volume, higher pricing pressure, weaker Retail/Hi-Tech, increased offshoring (~1% drag), and walking away from an unprofitable European deal (~0.8%-1% drag) led to the revised 1%-2% CC guidance.\n- **Net New $2bn+ Mega Deal**: 7-year financial services transformation deal, net new, starting transition in late Q4 FY27 and adding >1% growth to FY28 without asset takeovers.\n- **AI Deflation vs. AI Growth**: Management highlighted that AI productivity price cuts affect legacy contracts during finite renewal windows, whereas AI revenue (10.5% of total revenue) represents structural, secular growth.\n- **H2 Margin Headwinds**: H2 FY27 margins will absorb compensation hikes, seasonal furloughs, and deal transition costs, offset by ongoing operational rigor under Project Maximus.\n\n## Risks & Concerns\n- **Macro Pressures**: Inflation, Middle East conflict, tariffs, and interest rate volatility impacting global IT discretionary budgets.\n- **Pricing Intensity**: Aggressive pricing by competitors and higher client expectations for AI-driven productivity gains.\n- **Vertical-Specific Weakness**: Headwinds in Retail and Hi-Tech due to ramp-downs and reduced hardware/consumer tech spending.\n- **H2 Margin Drivers**: Wage hikes rolling out in Q3/Q4 along with fewer working days."
+}

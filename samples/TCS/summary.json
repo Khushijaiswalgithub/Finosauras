@@ -1,0 +1,227 @@
+{
+  "company": "Tata Consultancy Services Limited",
+  "scrip_code": "532540",
+  "nse_symbol": "TCS",
+  "quarter": "Q4 FY23",
+  "call_date": "2023-04-12",
+  "source": "local",
+  "source_url": "",
+  "tldr": [
+    "Q4 FY23 revenue reached ₹59,162 crore ($7.195 billion), growing 10.7% YoY in constant currency, with Q4 operating margin remaining flat sequentially at 24.5%.",
+    "Full-year FY23 CC revenue grew 13.7% to ₹225,458 crore ($27.927 billion) with an operating margin of 24.1%.",
+    "Q4 order book (TCV) was strong at $10.0 billion ($34.1 billion for FY23), led by an all-time high number of large deals with faster revenue conversion potential.",
+    "Management noted client caution in North America and Europe leading to pauses on discretionary projects, while cost optimization and cloud transformation demand remained resilient.",
+    "Leadership transition announced: K. Krithivasan to take over as CEO and MD on June 1, 2023, as Rajesh Gopinathan steps down."
+  ],
+  "management_commentary": [
+    "Rajesh Gopinathan highlighted that while Q3 US softness was expected to rebound in Q4, client caution deepened across North America and Europe, causing deferrals of non-critical and discretionary projects.",
+    "K. Krithivasan emphasized that despite short-term discretionary spend pauses, order book quality is strong with shorter-duration, medium-sized deals, giving confidence in medium-to-long-term demand.",
+    "Samir Seksaria noted operating margin for Q4 was flat QoQ at 24.5%, as sub-contractor reduction and currency benefits were offset by higher onsite costs and local hiring.",
+    "Milind Lakkad reported IT services LTM attrition dropped 1.2% QoQ to 20.1%, with quarterly annualized attrition falling nearly 10% from its Q2 peak.",
+    "N G Subramaniam commented on strong product performance (ignio, TCS BaNCS, TCS ADD, TCS iON) and noted generative AI's potential to transform software development and delivery."
+  ],
+  "guidance": [
+    "TCS does not provide specific revenue or earnings guidance.",
+    "FY23 order book of $34.1 billion has a higher proportion of $50M–$100M deals rather than mega deals, implying faster revenue conversion into FY24.",
+    "Management expects demand to remain resilient medium-to-long term, driven by cloud migration, operating model transformations, and cost optimization initiatives."
+  ],
+  "segment_performance": [
+    {
+      "segment": "Retail and CPG",
+      "notes": "Led industry vertical growth in FY23 at +19.7% YoY CC and grew +13.0% YoY CC in Q4."
+    },
+    {
+      "segment": "Life Sciences and Healthcare",
+      "notes": "Grew +13.3% YoY CC in FY23 and +12.3% YoY CC in Q4."
+    },
+    {
+      "segment": "Technology and Services",
+      "notes": "Grew +13.7% YoY CC in FY23 and +9.2% YoY CC in Q4."
+    },
+    {
+      "segment": "BFSI",
+      "notes": "Grew +11.8% YoY CC in FY23 and +9.1% YoY CC in Q4; experienced softness in North America due to deferred discretionary spend."
+    },
+    {
+      "segment": "Manufacturing",
+      "notes": "Grew +13.0% YoY CC in FY23 and +9.1% YoY CC in Q4."
+    },
+    {
+      "segment": "Communications and Media",
+      "notes": "Grew +14.0% YoY CC in FY23 and +5.3% YoY CC in Q4."
+    },
+    {
+      "segment": "United Kingdom (Geography)",
+      "notes": "Accelerated to +17.0% YoY CC in Q4 (+15.0% in FY23), driven by structural cost resets and digital transformation."
+    },
+    {
+      "segment": "North America (Geography)",
+      "notes": "Grew +15.3% YoY CC in FY23 and slowed to +9.6% YoY CC in Q4 due to broad-based client caution."
+    },
+    {
+      "segment": "Continental Europe (Geography)",
+      "notes": "Grew +11.0% YoY CC in FY23 and +8.4% YoY CC in Q4; saw deal decision acceleration in Q4."
+    },
+    {
+      "segment": "Emerging Markets (Geography)",
+      "notes": "FY23 CC growth led by Latin America (+17.3%) and India (+14.6%), followed by Middle East & Africa (+7.8%) and Asia-Pacific (+7.6%). Q4 CC growth: Latin America +15.1%, India +13.4%, MEA +11.3%, APAC +7.5%."
+    }
+  ],
+  "key_metrics": [
+    {
+      "metric": "Q4 Revenue (INR)",
+      "value": "₹59,162 crore",
+      "context": "YoY growth of 16.9%"
+    },
+    {
+      "metric": "Q4 Revenue (USD)",
+      "value": "$7.195 billion",
+      "context": "YoY growth of 7.4%"
+    },
+    {
+      "metric": "Q4 CC Revenue Growth",
+      "value": "10.7%",
+      "context": "YoY constant currency"
+    },
+    {
+      "metric": "FY23 Revenue (INR)",
+      "value": "₹225,458 crore",
+      "context": "YoY growth of 17.6%"
+    },
+    {
+      "metric": "FY23 Revenue (USD)",
+      "value": "$27.927 billion",
+      "context": "YoY growth of 8.6%"
+    },
+    {
+      "metric": "FY23 CC Revenue Growth",
+      "value": "13.7%",
+      "context": "YoY constant currency"
+    },
+    {
+      "metric": "Q4 Operating Margin",
+      "value": "24.5%",
+      "context": "Flat sequentially (QoQ)"
+    },
+    {
+      "metric": "FY23 Operating Margin",
+      "value": "24.1%",
+      "context": "Down 1.2% YoY"
+    },
+    {
+      "metric": "Q4 Net Income Margin",
+      "value": "19.3%",
+      "context": "Quarterly net margin"
+    },
+    {
+      "metric": "FY23 Net Income Margin",
+      "value": "18.7%",
+      "context": "Full year net margin"
+    },
+    {
+      "metric": "FY23 EPS Growth",
+      "value": "11.2%",
+      "context": "YoY growth"
+    },
+    {
+      "metric": "Q4 TCV Order Book",
+      "value": "$10.0 billion",
+      "context": "Book-to-bill ratio of 1.4"
+    },
+    {
+      "metric": "FY23 Total Order Book",
+      "value": "$34.1 billion",
+      "context": "Full year TCV"
+    },
+    {
+      "metric": "BFSI TCV (Q4)",
+      "value": "$3.1 billion",
+      "context": "Q4 deal total"
+    },
+    {
+      "metric": "Retail TCV (Q4)",
+      "value": "$1.3 billion",
+      "context": "Q4 deal total"
+    },
+    {
+      "metric": "North America TCV (Q4)",
+      "value": "$5.0 billion",
+      "context": "Q4 deal total"
+    },
+    {
+      "metric": "Closing Headcount",
+      "value": "614,795",
+      "context": "Net addition of 821 in Q4, 22,600 in FY23"
+    },
+    {
+      "metric": "LTM IT Services Attrition",
+      "value": "20.1%",
+      "context": "Down 1.2% QoQ"
+    },
+    {
+      "metric": "Effective Tax Rate (FY23)",
+      "value": "25.7%",
+      "context": "Increased from ~24% in FY19 due to SEZ roll-offs"
+    },
+    {
+      "metric": "Accounts Receivable",
+      "value": "65 DSO",
+      "context": "Down 1 day QoQ in USD terms"
+    },
+    {
+      "metric": "Free Cash Flow (Q4)",
+      "value": "₹110.95 billion",
+      "context": "Net cash from ops at ₹118.64 billion (104% of net income)"
+    },
+    {
+      "metric": "Total Dividend (FY23)",
+      "value": "₹115 per share",
+      "context": "Includes recommended final dividend of ₹24 per share"
+    },
+    {
+      "metric": "Total Shareholder Payout",
+      "value": "₹45,602 crore",
+      "context": "Full year payout including buyback tax"
+    }
+  ],
+  "notable_qa": [
+    {
+      "question": "How much of the slowdown came after the banking events in March, what is the demand visibility for FY24, and what is the strategic outlook under new leadership?",
+      "answer": "Rajesh explained that expected rebound in Q3 US softness did not materialise and turned negative, triggered by US banking instability and broad-based cross-sector caution. Krithi highlighted that the $10B Q4 order book is less lumpy with shorter durations, giving long-term confidence. Strategy remains intact based on client centricity and employee empathy. NGS noted generative AI will accelerate tech adoption and software creation.",
+      "asked_by": "Ankur Rudra, JP Morgan"
+    },
+    {
+      "question": "Does a shift toward cost optimization mean longer deal conversion times, and could large US banks gaining deposit inflows benefit TCS?",
+      "answer": "Krithi clarified that cost optimization deals do not have to be large or long-duration; many are quick-to-execute operations deals. He agreed that large US banks benefiting from deposit flight could present net positive opportunities via M&A integrations and growth spend over 12–18 months.",
+      "asked_by": "Sudheer Guntupalli, Kotak Mahindra Asset Management"
+    },
+    {
+      "question": "Will FY24 growth be back-ended, and what drove Q4 onsite cost pressures?",
+      "answer": "Krithi declined to give specific quarter or annual guidance but reiterated confidence in the short-duration order book. Samir explained onsite cost increases stemmed from replacing high-cost sub-contractors with employees and higher local hiring.",
+      "asked_by": "Sandeep Shah, Equirus Securities"
+    },
+    {
+      "question": "What is driving acceleration in the UK market, and could the US follow a similar path?",
+      "answer": "Rajesh stated the UK market has reconciled to economic realities, actively resetting cost structures while advancing cloud transformations. While US market dynamics differ, technology leverage will remain central to client strategies across cycles.",
+      "asked_by": "Abhishek Kumar, JM Financial"
+    },
+    {
+      "question": "Did deal velocity slow down toward the end of March, and why did margin miss the 25% target?",
+      "answer": "Rajesh clarified deal velocity did not slow; decision-making actually accelerated in Europe in Q4. Revenue softness was strictly due to client deferrals/pauses of discretionary work, not cancellations. Samir added margin missed target because abrupt revenue pauses caused immediate top-line drag while costs were already incurred.",
+      "asked_by": "Pankaj Kapoor, CLSA"
+    },
+    {
+      "question": "What is the timeline and strategy for sub-contractor rationalization and margin improvement?",
+      "answer": "Rajesh explained TCS is systematically reducing contingent labor toward its ideal range of 5%–8% of onsite workforce (already 25% below peak in North America), which enhances stability and benefits margins over a multi-quarter journey.",
+      "asked_by": "Gaurav Rateria, Morgan Stanley"
+    }
+  ],
+  "risks": [
+    "Macroeconomic uncertainty leading clients in North America and Europe to pause discretionary spending and defer non-critical projects.",
+    "Potential for project cancellations if macroeconomic environment or banking sector sentiment deteriorates further.",
+    "Onsite cost headwinds due to local hiring and wage pressures.",
+    "Rising effective tax rate (25.7% in FY23) as SEZ tax benefits expire."
+  ],
+  "sentiment_score": 0.55,
+  "markdown_summary": "## TL;DR\n- **Q4 FY23 Performance**: Revenue stood at ₹59,162 crore ($7.195 billion), representing a constant currency (CC) growth of 10.7% YoY. Operating margin held flat QoQ at 24.5%.\n- **Full Year FY23**: CC revenue grew 13.7% YoY to ₹225,458 crore ($27.927 billion) with an operating margin of 24.1% and net margin of 18.7%.\n- **Deal Wins & Order Book**: Q4 TCV reached $10.0 billion (book-to-bill of 1.4), taking total FY23 order book to $34.1 billion. The pipeline features an increased mix of medium-sized ($50M–$100M) deals with shorter durations.\n- **Macro Softness vs. Strategic Spend**: Clients in North America and Europe deferred discretionary, non-critical initiatives amid macro uncertainty and banking sector anxiety, while cost optimization and cloud transformation deals accelerated.\n- **Leadership Transition**: K. Krithivasan appointed CEO-Designate, taking charge as CEO & MD on June 1, 2023, succeeding Rajesh Gopinathan.\n\n## Management Commentary\n- **Demand Environment**: Rajesh Gopinathan noted that softness observed in Q3 US revenue expanded in Q4 into broad-based caution across verticals, causing immediate project pauses. However, contract signings and pipeline replenishment remained healthy.\n- **Order Book Quality**: K. Krithivasan highlighted that FY23's $34.1 billion order book contains fewer mega-deals and more medium/short-duration deals, pointing to faster conversion into revenue.\n- **Margins & Operations**: Samir Seksaria attributed Q4 margin stability (24.5%) to sub-contractor reduction and currency tailwinds offset by higher onsite personnel costs and local hiring. Sub-contractor usage is down 25% from peak levels in North America.\n- **Talent & Hiring**: Milind Lakkad reported IT services LTM attrition dropped to 20.1%. TCS onboarded over 44,000 freshers in FY23 and total headcount reached 614,795.\n- **Platforms & Tech**: N G Subramaniam reported robust momentum across ignio, TCS BaNCS, TCS ADD, and TCS iON, and highlighted TCS's readiness to leverage generative AI for software delivery.\n\n## Guidance & Outlook\n- **No Specific Guidance**: TCS maintains its standard policy of not issuing quarterly or annual revenue/earnings forecasts.\n- **Conversion Visibility**: The shorter duration and well-distributed nature of the $10B Q4 order book provides good growth visibility into FY24.\n- **Long-Term Demand Drivers**: Cloud migration, operating model transformations (via TCS Cognix), vendor consolidation, and cost optimization continue to drive medium-to-long term demand.\n\n## Segment Performance\n- **Industry Verticals (FY23 CC YoY / Q4 CC YoY)**:\n  - **Retail & CPG**: +19.7% / +13.0%\n  - **Life Sciences & Healthcare**: +13.3% / +12.3%\n  - **Technology & Services**: +13.7% / +9.2%\n  - **BFSI**: +11.8% / +9.1%\n  - **Manufacturing**: +13.0% / +9.1%\n  - **Communications & Media**: +14.0% / +5.3%\n- **Geographies (FY23 CC YoY / Q4 CC YoY)**:\n  - **United Kingdom**: +15.0% / +17.0% (accelerated performance)\n  - **North America**: +15.3% / +9.6%\n  - **Continental Europe**: +11.0% / +8.4%\n  - **Latin America**: +17.3% / +15.1%\n  - **India**: +14.6% / +13.4%\n  - **Middle East & Africa**: +7.8% / +11.3%\n  - **Asia-Pacific**: +7.6% / +7.5%\n\n## Key Numbers\n- **Q4 FY23 Revenue**: ₹59,162 crore | $7.195 billion (+10.7% CC YoY)\n- **FY23 Revenue**: ₹225,458 crore | $27.927 billion (+13.7% CC YoY)\n- **Operating Margin**: Q4: 24.5% (flat QoQ) | FY23: 24.1% (-1.2% YoY)\n- **Net Income Margin**: Q4: 19.3% | FY23: 18.7%\n- **Q4 Order Book (TCV)**: $10.0 billion (BFSI: $3.1B, Retail: $1.3B, North America: $5.0B)\n- **FY23 Order Book (TCV)**: $34.1 billion\n- **Total FY23 Dividend**: ₹115 per share (including ₹24/share recommended final dividend)\n- **Total Shareholder Payout (FY23)**: ₹45,602 crore\n- **Closing Headcount**: 614,795 (LTM IT Attrition: 20.1%)\n- **Tax Rate (FY23)**: 25.7%\n- **DSO**: 65 days\n\n## Notable Q&A\n- **Ankur Rudra (JP Morgan)**: Asked about the timeline of the US demand slowdown and strategic shifts under new leadership.\n  - *Answer*: Rajesh noted Q4 turned incrementally negative post-banking events, leading to discretionary spending deferrals. Krithi affirmed strategy continuity around client centricity and employee empathy.\n- **Sudheer Guntupalli (Kotak Mahindra AM)**: Inquired if cost optimization deals imply longer conversion cycles and whether US banking consolidation will help TCS.\n  - *Answer*: Krithi clarified cost optimization deals can be smaller and fast-executing. Large US banks acquiring deposits should create long-term net positive IT opportunities.\n- **Abhishek Kumar (JM Financial)**: Asked what drives strong UK growth and if the US will follow.\n  - *Answer*: Rajesh explained the UK market has adapted to structural cost imperatives and regulatory digital pushes; US dynamics differ but tech leverage will remain strong.\n- **Pankaj Kapoor (CLSA)**: Asked if deal closures slowed down in late March.\n  - *Answer*: Rajesh confirmed deal decision velocity actually accelerated in Europe in Q4. Revenue softness was entirely due to pauses on ongoing discretionary work.\n- **Gaurav Rateria (Morgan Stanley)**: Inquired about sub-contractor rationalization timelines.\n  - *Answer*: Rajesh highlighted a multi-quarter plan to bring contingent labor back down to 5%–8% of onsite workforce, supporting operational resiliency and margins.\n\n## Risks & Concerns\n- **Discretionary Spending Cuts**: Clients deferring or halting non-critical discretionary tech spend in North America and Europe.\n- **Banking Sector Uncertainty**: Volatility in the US financial sector causing sudden project holds.\n- **Onsite Expense Inflation**: Manpower costs elevated due to localized hiring and wage pressures.\n- **Tax Headwinds**: Effective tax rate increased to 25.7% due to rolling off of SEZ tax incentives."
+}

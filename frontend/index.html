@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Concall Pipeline</title>
+<style>
+:root {
+  --bg:        #0f1117;
+  --bg2:       #161b24;
+  --bg3:       #1e2530;
+  --border:    #2a3240;
+  --fg:        #e2e8f0;
+  --fg2:       #94a3b8;
+  --fg3:       #64748b;
+  --accent:    #14b8a6;
+  --accent2:   #0d9488;
+  --green:     #22c55e;
+  --red:       #ef4444;
+  --yellow:    #f59e0b;
+  --blue:      #3b82f6;
+  --purple:    #a78bfa;
+  --radius:    8px;
+  --font:      system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono:      'JetBrains Mono', 'Cascadia Code', 'Fira Code', monospace;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 14px; }
+
+/* ── Layout ── */
+.app { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+
+.topbar {
+  display: flex; align-items: center; gap: 12px;
+  padding: 0 16px; height: 52px; min-height: 52px;
+  background: var(--bg2); border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.logo { font-size: 15px; font-weight: 700; color: var(--accent); letter-spacing: -0.3px; }
+.logo span { color: var(--fg2); font-weight: 400; }
+.topbar-right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.ws-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red); flex-shrink: 0; }
+.ws-dot.live { background: var(--green); animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.5} }
+.ws-label { font-size: 12px; color: var(--fg2); }
+.count-badge {
+  font-size: 11px; font-weight: 600; padding: 2px 8px;
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: 20px; color: var(--fg2);
+}
+
+.body { display: flex; flex: 1; overflow: hidden; }
+
+/* ── Sidebar ── */
+.sidebar {
+  width: 320px; min-width: 280px; max-width: 400px;
+  background: var(--bg2); border-right: 1px solid var(--border);
+  display: flex; flex-direction: column; flex-shrink: 0; overflow: hidden;
+}
+.sidebar-header {
+  padding: 12px 14px 10px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.sidebar-header h2 { font-size: 11px; font-weight: 700; color: var(--fg3); letter-spacing: .08em; text-transform: uppercase; }
+.sidebar-search {
+  margin-top: 8px;
+  display: flex; align-items: center;
+  background: var(--bg3); border: 1px solid var(--border); border-radius: 6px; padding: 0 8px;
+}
+.sidebar-search input {
+  flex: 1; background: none; border: none; outline: none;
+  color: var(--fg); font-size: 13px; padding: 6px 4px; font-family: var(--font);
+}
+.sidebar-search input::placeholder { color: var(--fg3); }
+
+.card-list { flex: 1; overflow-y: auto; padding: 8px 8px; display: flex; flex-direction: column; gap: 4px; }
+.card-list::-webkit-scrollbar { width: 4px; }
+.card-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+.company-card {
+  padding: 10px 12px; border-radius: var(--radius);
+  border: 1px solid transparent;
+  cursor: pointer; transition: all .15s;
+  background: var(--bg3);
+}
+.company-card:hover { border-color: var(--border); background: var(--bg3); }
+.company-card.active { border-color: var(--accent2); background: color-mix(in srgb, var(--accent) 8%, var(--bg3)); }
+.cc-top { display: flex; align-items: center; gap: 7px; margin-bottom: 5px; }
+.cc-symbol { font-size: 12px; font-weight: 700; font-family: var(--mono); color: var(--accent); }
+.cc-sector {
+  font-size: 10px; font-weight: 500; padding: 1px 7px;
+  border-radius: 20px; border: 1px solid var(--border); color: var(--fg3);
+}
+.cc-new {
+  margin-left: auto; font-size: 10px; font-weight: 700;
+  padding: 1px 6px; border-radius: 20px;
+  background: var(--accent); color: #000;
+}
+.cc-company { font-size: 12px; font-weight: 500; color: var(--fg); margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cc-meta { font-size: 11px; color: var(--fg3); display: flex; gap: 8px; margin-bottom: 6px; }
+.cc-tldr { font-size: 11px; color: var(--fg2); line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.cc-sentiment { margin-top: 7px; display: flex; align-items: center; gap: 7px; }
+.sentiment-bar-wrap { flex: 1; height: 3px; background: var(--border); border-radius: 2px; }
+.sentiment-bar { height: 100%; border-radius: 2px; transition: width .4s; }
+.sentiment-label { font-size: 10px; color: var(--fg3); min-width: 32px; text-align: right; }
+
+.empty-state {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 10px;
+  color: var(--fg3); text-align: center; padding: 24px;
+}
+.empty-state svg { opacity: .3; }
+.empty-state p { font-size: 13px; line-height: 1.6; }
+
+/* ── Main panel ── */
+.main-panel { flex: 1; overflow-y: auto; display: flex; flex-direction: column; }
+.main-panel::-webkit-scrollbar { width: 4px; }
+.main-panel::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+.welcome {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 14px;
+  color: var(--fg3); text-align: center; padding: 48px 24px;
+}
+.welcome h2 { font-size: 20px; font-weight: 600; color: var(--fg2); }
+.welcome p { font-size: 14px; line-height: 1.7; max-width: 420px; }
+.welcome-logo { font-size: 40px; }
+
+.detail { padding: 24px 28px 48px; max-width: 820px; }
+
+.detail-header { margin-bottom: 24px; }
+.detail-symbol { font-size: 12px; font-weight: 700; font-family: var(--mono); color: var(--accent); letter-spacing: .05em; margin-bottom: 4px; }
+.detail-company { font-size: 22px; font-weight: 700; color: var(--fg); margin-bottom: 6px; }
+.detail-meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.meta-chip {
+  font-size: 11px; padding: 3px 10px; border-radius: 20px;
+  border: 1px solid var(--border); color: var(--fg2); background: var(--bg3);
+}
+.source-link { font-size: 11px; color: var(--accent); text-decoration: none; }
+.source-link:hover { text-decoration: underline; }
+
+/* Sections */
+.section { margin-bottom: 24px; }
+.section-title {
+  font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--fg3); margin-bottom: 10px; display: flex; align-items: center; gap: 8px;
+}
+.section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+/* TL;DR */
+.tldr-list { display: flex; flex-direction: column; gap: 6px; }
+.tldr-item {
+  display: flex; gap: 10px; padding: 9px 12px;
+  background: var(--bg3); border: 1px solid var(--border);
+  border-left: 3px solid var(--accent); border-radius: var(--radius);
+  font-size: 13px; line-height: 1.55; color: var(--fg);
+}
+.tldr-item::before { content: '→'; color: var(--accent); flex-shrink: 0; }
+
+/* Sentiment meter */
+.sentiment-row {
+  display: flex; align-items: center; gap: 12px; padding: 10px 14px;
+  background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius);
+  margin-bottom: 24px;
+}
+.sentiment-labels { display: flex; justify-content: space-between; font-size: 10px; color: var(--fg3); margin-top: 4px; }
+.sentiment-track { flex: 1; }
+.sentiment-track-bar { width: 100%; height: 6px; background: var(--border); border-radius: 3px; position: relative; }
+.sentiment-fill { height: 100%; border-radius: 3px; }
+.sentiment-score-val { font-size: 14px; font-weight: 700; min-width: 36px; }
+
+/* Bullet lists */
+.bullet-list { display: flex; flex-direction: column; gap: 5px; }
+.bullet-item {
+  padding: 7px 11px; background: var(--bg3); border: 1px solid var(--border);
+  border-radius: 6px; font-size: 13px; line-height: 1.5; color: var(--fg2);
+}
+
+/* Metric cards */
+.metrics-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; }
+.metric-card {
+  padding: 10px 13px; background: var(--bg3); border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.metric-name { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--fg3); margin-bottom: 3px; }
+.metric-value { font-size: 16px; font-weight: 700; color: var(--fg); font-variant-numeric: tabular-nums; }
+.metric-context { font-size: 11px; color: var(--fg2); margin-top: 2px; }
+
+/* Segments */
+.segment-list { display: flex; flex-direction: column; gap: 8px; }
+.segment-item { padding: 10px 13px; background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius); }
+.segment-name { font-size: 12px; font-weight: 600; color: var(--accent); margin-bottom: 4px; }
+.segment-notes { font-size: 13px; color: var(--fg2); line-height: 1.5; }
+
+/* Q&A */
+.qa-list { display: flex; flex-direction: column; gap: 10px; }
+.qa-item { background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.qa-q {
+  padding: 9px 13px; border-bottom: 1px solid var(--border);
+  font-size: 13px; font-weight: 500; color: var(--fg); line-height: 1.5;
+}
+.qa-asker { font-size: 11px; color: var(--accent); font-weight: 400; margin-top: 2px; }
+.qa-a { padding: 9px 13px; font-size: 13px; color: var(--fg2); line-height: 1.55; }
+
+/* Markdown section */
+.md-view { padding: 16px; background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius); font-size: 13px; line-height: 1.65; color: var(--fg2); }
+.md-view h1,.md-view h2,.md-view h3 { color: var(--fg); margin: 1em 0 .4em; font-size: 14px; }
+.md-view h2 { font-size: 13px; font-weight: 600; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+.md-view p { margin: .5em 0; }
+.md-view ul,.md-view ol { padding-left: 1.4em; margin: .5em 0; }
+.md-view li { margin-bottom: .3em; }
+.md-view strong { color: var(--fg); }
+.md-view code { font-family: var(--mono); font-size: .88em; background: var(--bg2); padding: 1px 5px; border-radius: 3px; }
+
+/* Tab switcher */
+.tabs { display: flex; gap: 2px; padding: 16px 28px 0; border-bottom: 1px solid var(--border); flex-shrink: 0; }
+.tab {
+  padding: 7px 14px; font-size: 12px; font-weight: 500; cursor: pointer;
+  color: var(--fg3); border-bottom: 2px solid transparent; border-radius: 4px 4px 0 0;
+  transition: all .15s;
+}
+.tab:hover { color: var(--fg); }
+.tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* Toast */
+.toast-container { position: fixed; top: 60px; right: 16px; display: flex; flex-direction: column; gap: 6px; z-index: 100; }
+.toast {
+  padding: 10px 14px; background: var(--bg2); border: 1px solid var(--accent2);
+  border-radius: 8px; font-size: 12px; color: var(--fg); max-width: 300px;
+  animation: slideIn .2s ease; box-shadow: 0 4px 16px rgba(0,0,0,.4);
+}
+@keyframes slideIn { from{transform:translateX(20px);opacity:0} to{transform:none;opacity:1} }
+.toast .t-sym { font-weight: 700; color: var(--accent); }
+
+/* Responsive */
+@media (max-width: 680px) {
+  .sidebar { width: 100%; max-width: none; border-right: none; border-bottom: 1px solid var(--border); height: 220px; }
+  .body { flex-direction: column; }
+  .detail { padding: 16px 14px 32px; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="logo">Concall<span>Pipeline</span></div>
+    <div class="topbar-right">
+      <div class="ws-dot" id="wsDot"></div>
+      <span class="ws-label" id="wsLabel">Connecting…</span>
+      <span class="count-badge" id="countBadge">0 summaries</span>
+    </div>
+  </div>
+
+  <div class="body">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <h2>Companies</h2>
+        <div class="sidebar-search">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+          </svg>
+          <input type="text" placeholder="Search…" id="searchInput" autocomplete="off">
+        </div>
+      </div>
+      <div class="card-list" id="cardList">
+        <div class="empty-state">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+          </svg>
+          <p>Waiting for the first concall transcript…<br>The watcher checks NSE &amp; BSE every 5 minutes.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main panel -->
+    <div class="main-panel" id="mainPanel">
+      <div class="welcome">
+        <div class="welcome-logo">📊</div>
+        <h2>Concall Pipeline</h2>
+        <p>Real-time earnings call transcripts from NSE &amp; BSE — extracted, summarised, and streamed live.<br>Select a company from the sidebar to read its AI summary.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+// ── State ──────────────────────────────────────────────────────────────────
+const summaries = new Map();   // id → summary object
+let activeId = null;
+let activeTab = 'structured';  // 'structured' | 'markdown'
+
+// ── WebSocket ──────────────────────────────────────────────────────────────
+let ws, wsReconnectTimer;
+
+function connect() {
+  const proto = location.protocol === 'https:' ? 'wss' : 'ws';
+  ws = new WebSocket(`${proto}://${location.host}/ws`);
+
+  ws.onopen = () => {
+    document.getElementById('wsDot').classList.add('live');
+    document.getElementById('wsLabel').textContent = 'Live';
+    clearTimeout(wsReconnectTimer);
+  };
+
+  ws.onclose = () => {
+    document.getElementById('wsDot').classList.remove('live');
+    document.getElementById('wsLabel').textContent = 'Reconnecting…';
+    wsReconnectTimer = setTimeout(connect, 3000);
+  };
+
+  ws.onmessage = (e) => {
+    const msg = JSON.parse(e.data);
+    if (msg.type === 'summary') ingestSummary(msg.data, false);
+    if (msg.type === 'ready') renderSidebar();
+  };
+}
+
+function ingestSummary(data, isNew = true) {
+  const id = data._id || data.id;
+  if (!id) return;
+  const existed = summaries.has(id);
+  summaries.set(id, data);
+  renderSidebar();
+  if (isNew && !existed) {
+    showToast(data);
+    if (summaries.size === 1) openDetail(id);
+  }
+  updateCountBadge();
+}
+
+// ── Sidebar rendering ──────────────────────────────────────────────────────
+function renderSidebar() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  const list = document.getElementById('cardList');
+  const items = [...summaries.entries()]
+    .filter(([,d]) => !q || matchSearch(d, q))
+    .sort(([,a],[,b]) => (b._created_at||'').localeCompare(a._created_at||''));
+
+  if (!items.length) {
+    list.innerHTML = `<div class="empty-state">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+      </svg>
+      <p>No results${q ? ` for "${q}"` : ''}.</p></div>`;
+    return;
+  }
+
+  list.innerHTML = items.map(([id, d]) => cardHTML(id, d)).join('');
+  list.querySelectorAll('.company-card').forEach(el => {
+    el.addEventListener('click', () => openDetail(el.dataset.id));
+  });
+}
+
+function matchSearch(d, q) {
+  return (d.company||'').toLowerCase().includes(q)
+    || (d.nse_symbol||d.symbol||'').toLowerCase().includes(q)
+    || (d.quarter||'').toLowerCase().includes(q)
+    || (d.sector||'').toLowerCase().includes(q);
+}
+
+function cardHTML(id, d) {
+  const sym = d.nse_symbol || d.symbol || '';
+  const score = d.sentiment_score ?? 0.5;
+  const pct = Math.round(score * 100);
+  const sentColor = score >= 0.65 ? 'var(--green)' : score >= 0.4 ? 'var(--yellow)' : 'var(--red)';
+  const tldr = (d.tldr || [])[0] || '';
+  const isActive = id === activeId;
+  const isNew = isRecent(d._created_at);
+  return `<div class="company-card${isActive?' active':''}" data-id="${id}">
+    <div class="cc-top">
+      <span class="cc-symbol">${sym}</span>
+      <span class="cc-sector">${d.sector||''}</span>
+      ${isNew ? '<span class="cc-new">NEW</span>' : ''}
+    </div>
+    <div class="cc-company">${d.company||''}</div>
+    <div class="cc-meta">
+      <span>${d.quarter||''}</span>
+      <span>${d.source||''}</span>
+      <span>${(d.call_date||'').slice(0,10)}</span>
+    </div>
+    ${tldr ? `<div class="cc-tldr">${esc(tldr)}</div>` : ''}
+    <div class="cc-sentiment">
+      <div class="sentiment-bar-wrap">
+        <div class="sentiment-bar" style="width:${pct}%;background:${sentColor}"></div>
+      </div>
+      <span class="sentiment-label" style="color:${sentColor}">${pct}%</span>
+    </div>
+  </div>`;
+}
+
+function isRecent(ts) {
+  if (!ts) return false;
+  return (Date.now() - new Date(ts).getTime()) < 10 * 60 * 1000; // 10 min
+}
+
+// ── Detail panel ───────────────────────────────────────────────────────────
+function openDetail(id) {
+  activeId = id;
+  const data = summaries.get(id);
+  if (!data) return;
+  renderSidebar();
+
+  const panel = document.getElementById('mainPanel');
+  panel.innerHTML = '';
+
+  // Tabs
+  const tabs = document.createElement('div');
+  tabs.className = 'tabs';
+  tabs.innerHTML = `
+    <div class="tab${activeTab==='structured'?' active':''}" data-tab="structured">Structured</div>
+    <div class="tab${activeTab==='markdown'?' active':''}" data-tab="markdown">Markdown</div>
+  `;
+  tabs.querySelectorAll('.tab').forEach(t => {
+    t.addEventListener('click', () => { activeTab = t.dataset.tab; openDetail(id); });
+  });
+  panel.appendChild(tabs);
+
+  const detail = document.createElement('div');
+  detail.className = 'detail';
+  detail.innerHTML = activeTab === 'structured' ? structuredHTML(data) : markdownHTML(data);
+  panel.appendChild(detail);
+}
+
+function structuredHTML(d) {
+  const sym = d.nse_symbol || d.symbol || '';
+  const score = d.sentiment_score ?? 0.5;
+  const pct = Math.round(score * 100);
+  const sentColor = score >= 0.65 ? 'var(--green)' : score >= 0.4 ? 'var(--yellow)' : 'var(--red)';
+  const sentLabel = score >= 0.65 ? 'Bullish' : score >= 0.4 ? 'Neutral' : 'Cautious';
+
+  return `
+    <div class="detail-header">
+      <div class="detail-symbol">${sym} · ${d.source||''}</div>
+      <div class="detail-company">${d.company||''}</div>
+      <div class="detail-meta">
+        <span class="meta-chip">${d.quarter||''}</span>
+        <span class="meta-chip">${(d.call_date||'').slice(0,10)}</span>
+        <span class="meta-chip">${d.scrip_code||''}</span>
+        ${d.source_url ? `<a class="source-link" href="${d.source_url}" target="_blank" rel="noopener">Source filing ↗</a>` : ''}
+      </div>
+    </div>
+
+    <!-- Sentiment -->
+    <div class="sentiment-row">
+      <span style="font-size:12px;color:var(--fg3);min-width:80px">Management Tone</span>
+      <div class="sentiment-track">
+        <div class="sentiment-track-bar">
+          <div class="sentiment-fill" style="width:${pct}%;background:${sentColor}"></div>
+        </div>
+        <div class="sentiment-labels"><span>Bearish</span><span>Bullish</span></div>
+      </div>
+      <span class="sentiment-score-val" style="color:${sentColor}">${sentLabel}</span>
+    </div>
+
+    ${section('TL;DR', tldrHTML(d.tldr))}
+    ${section('Management Commentary', bulletHTML(d.management_commentary))}
+    ${section('Guidance & Outlook', bulletHTML(d.guidance))}
+    ${section('Key Metrics', metricsHTML(d.key_metrics))}
+    ${section('Segment Performance', segmentsHTML(d.segment_performance))}
+    ${section('Notable Q&A', qaHTML(d.notable_qa))}
+    ${section('Risks & Concerns', bulletHTML(d.risks, 'var(--red)'))}
+  `;
+}
+
+function section(title, content) {
+  if (!content) return '';
+  return `<div class="section"><div class="section-title">${title}</div>${content}</div>`;
+}
+
+function tldrHTML(arr) {
+  if (!arr?.length) return '';
+  return `<div class="tldr-list">${arr.map(t=>`<div class="tldr-item">${esc(t)}</div>`).join('')}</div>`;
+}
+
+function bulletHTML(arr, color='') {
+  if (!arr?.length) return '';
+  const style = color ? `style="border-left:3px solid ${color}"` : '';
+  return `<div class="bullet-list">${arr.map(t=>`<div class="bullet-item" ${style}>${esc(t)}</div>`).join('')}</div>`;
+}
+
+function metricsHTML(arr) {
+  if (!arr?.length) return '';
+  return `<div class="metrics-grid">${arr.map(m=>`
+    <div class="metric-card">
+      <div class="metric-name">${esc(m.metric||'')}</div>
+      <div class="metric-value">${esc(m.value||'')}</div>
+      ${m.context ? `<div class="metric-context">${esc(m.context)}</div>` : ''}
+    </div>`).join('')}</div>`;
+}
+
+function segmentsHTML(arr) {
+  if (!arr?.length) return '';
+  return `<div class="segment-list">${arr.map(s=>`
+    <div class="segment-item">
+      <div class="segment-name">${esc(s.segment||'')}</div>
+      <div class="segment-notes">${esc(s.notes||'')}</div>
+    </div>`).join('')}</div>`;
+}
+
+function qaHTML(arr) {
+  if (!arr?.length) return '';
+  return `<div class="qa-list">${arr.map(q=>`
+    <div class="qa-item">
+      <div class="qa-q">
+        ${esc(q.question||'')}
+        ${q.asked_by ? `<div class="qa-asker">${esc(q.asked_by)}</div>` : ''}
+      </div>
+      <div class="qa-a">${esc(q.answer||'')}</div>
+    </div>`).join('')}</div>`;
+}
+
+function markdownHTML(d) {
+  const md = d.markdown_summary || '';
+  return `
+    <div class="detail-header">
+      <div class="detail-symbol">${d.nse_symbol||d.symbol||''} · ${d.source||''}</div>
+      <div class="detail-company">${d.company||''}</div>
+      <div class="detail-meta">
+        <span class="meta-chip">${d.quarter||''}</span>
+        <span class="meta-chip">${(d.call_date||'').slice(0,10)}</span>
+      </div>
+    </div>
+    <div class="md-view">${renderMarkdown(md)}</div>
+  `;
+}
+
+function renderMarkdown(md) {
+  // Minimal markdown → HTML (no external library needed for this subset)
+  return md
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/^### (.+)$/gm, '<h3>$1</h3>')
+    .replace(/^## (.+)$/gm, '<h2>$1</h2>')
+    .replace(/^# (.+)$/gm, '<h1>$1</h1>')
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.+?)\*/g, '<em>$1</em>')
+    .replace(/`(.+?)`/g, '<code>$1</code>')
+    .replace(/^- (.+)$/gm, '<li>$1</li>')
+    .replace(/(<li>.*<\/li>)/gs, '<ul>$1</ul>')
+    .replace(/\n\n/g, '</p><p>')
+    .replace(/^(?!<[hul])(.+)$/gm, (l) => l.trim() ? l : '')
+    .replace(/<\/ul><ul>/g, '');
+}
+
+// ── Toast notifications ────────────────────────────────────────────────────
+function showToast(d) {
+  const sym = d.nse_symbol || d.symbol || '';
+  const container = document.getElementById('toastContainer');
+  const toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.innerHTML = `<span class="t-sym">${sym}</span> — New concall summary: <strong>${d.quarter||''}</strong>`;
+  container.appendChild(toast);
+  setTimeout(() => toast.remove(), 5000);
+}
+
+// ── Utilities ──────────────────────────────────────────────────────────────
+function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function updateCountBadge() {
+  const n = summaries.size;
+  document.getElementById('countBadge').textContent = `${n} summar${n===1?'y':'ies'}`;
+}
+
+// ── Search ─────────────────────────────────────────────────────────────────
+document.getElementById('searchInput').addEventListener('input', renderSidebar);
+
+// ── Init ───────────────────────────────────────────────────────────────────
+connect();
+</script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+{
+  "company": "HDFC Bank Limited",
+  "scrip_code": "500180",
+  "nse_symbol": "HDFCBANK",
+  "quarter": "Q2 FY26",
+  "call_date": "2025-10-18",
+  "source": "local",
+  "source_url": "",
+  "tldr": [
+    "Accelerated loan growth across segments with retail deposits comprising 83% of total deposits and disciplined pricing on non-retail bulk deposits.",
+    "NIM compressed by 8 bps due to front-loading of interest rate cuts on floating assets; deposit cost tailwinds expected over the next 4–5 quarters as TD repricing takes ~6 quarters to play out.",
+    "Gross NPA improved by 10 bps (from 1.40% to 1.24%) driven by a one-off upgrade of a performing asset; added ~Rs 1,600 crore in contingent provisions and ~Rs 600 crore in general provisions.",
+    "LDR glide path targets bringing ratio from ~96% down to below 90% (85%-90%), with loan growth aimed at system level in FY26 and faster than system in FY27.",
+    "Home loan turnaround times reduced to 2 days for salaried and 3 days for self-employed, with strong cross-sell metrics across cards, CASA, and consumer durables."
+  ],
+  "management_commentary": [
+    "Sashidhar Jagdishan (MD & CEO) highlighted strengthening domestic economic activity supported by direct tax cuts, GST reductions, upfront interest rate cuts, and low food inflation.",
+    "Management emphasized maintaining strict credit standards across all products, electing not to participate in low-yielding home loan price wars or non-lucrative e-commerce card promotions.",
+    "Investments in technology (Gen AI, core platforms) and distribution outlets are expected to generate strong operating leverage over the medium-to-long term.",
+    "Capital generation matched consumption at 60 bps in the quarter; capital buffers are retained to fund accelerated growth starting FY27 and provide cushion against regulatory changes like draft ECL guidelines."
+  ],
+  "guidance": [
+    "Loan growth target set at market/system level in FY26, moving to faster than market in FY27.",
+    "Loan-to-Deposit Ratio (LDR) targeted to move below the 90% mark (in the 85%–90% range).",
+    "Exit margins expected to move up with a stable interest rate environment as time deposit repricing flows through over the next 4 to 5 quarters.",
+    "ROA expected to maintain a positive bias within the 1.80%–1.95% range, aiming for the upper end of the historical 1.8%–2.2% band over a 3-to-5 year period."
+  ],
+  "segment_performance": [
+    {
+      "segment": "Home Loans / Mortgages",
+      "notes": "Turnaround time reduced to 2 days for salaried and 3 days for self-employed; product expanded to self-employed segment. Cross-sell penetration reached 98-99% for savings accounts, 14%+ for credit cards, mid-30s% for consumer durable loans, and 15%+ for brokerage accounts. Management refrained from participating in aggressive rate cuts by competitors."
+    },
+    {
+      "segment": "Personal / Unsecured Loans",
+      "notes": "Steady growth aligned with macroeconomic uptick without diluting underwriting standards or lowering credit criteria."
+    },
+    {
+      "segment": "SME & Mid-Corporate",
+      "notes": "Strong credit demand and ground-level positivity observed; asset quality in the segment remains healthy."
+    },
+    {
+      "segment": "Gold Loans",
+      "notes": "Steady growth of 5%–6% QoQ with rich, accretive yields on fully collateralized exposures."
+    },
+    {
+      "segment": "Credit Cards",
+      "notes": "1.0 to 1.5 million new cards added in the quarter. Tepid additions to net receivables due to low revolve rates and conscious decision not to participate in low-margin e-commerce festive spends."
+    }
+  ],
+  "key_metrics": [
+    {
+      "metric": "Gross NPA Improvement",
+      "value": "10 bps",
+      "context": "NPA declined from 1.40% to 1.24% QoQ due to a one-off upgrade"
+    },
+    {
+      "metric": "Contingent Provisions Added",
+      "value": "Rs 1,600 crore",
+      "context": "Added during Q2 FY26 to strengthen resiliency"
+    },
+    {
+      "metric": "General Provisions Added",
+      "value": "Rs 600 crore",
+      "context": "General provisions increased to 41 bps of loans from 40 bps"
+    },
+    {
+      "metric": "Yield on Assets Reduction",
+      "value": "30 bps",
+      "context": "QoQ reduction (-50 bps since December 2024 policy rate cuts)"
+    },
+    {
+      "metric": "Cost of Funds Reduction",
+      "value": "18-19 bps",
+      "context": "QoQ improvement in cost of funds"
+    },
+    {
+      "metric": "Average Deposit Growth",
+      "value": "15%",
+      "context": "YoY growth in average deposits"
+    },
+    {
+      "metric": "Retail Deposit Proportion",
+      "value": "83%",
+      "context": "Share of total deposits coming from retail network"
+    },
+    {
+      "metric": "Capital Generation / Consumption",
+      "value": "60 bps / 60 bps",
+      "context": "Capital generated equaled consumption in Q2; CET1 / Capital ratio at ~19.9%-20.0%"
+    }
+  ],
+  "notable_qa": [
+    {
+      "question": "Are recoveries/NPA upgrades a one-off and does exit margin guidance hold?",
+      "answer": "The NPA upgrade contributed ~10 bps (improving NPA from 1.4% to 1.24%) and was a one-off. Yield on assets fell 30 bps in Q2, while cost of funds improved 18-19 bps. Time deposit repricing takes ~6 quarters (1.5 quarters passed), so exit margins are expected to move up as repricing plays out over the next 4-5 quarters.",
+      "asked_by": "Mahrukh Adajania, Nuvama Wealth"
+    },
+    {
+      "question": "What will the bank do with excess capital given high CET1 and contingent buffers?",
+      "answer": "Capital generation and consumption were equal at 60 bps in Q2. As loan growth accelerates faster than system in FY27, capital consumption will increase. Capital is also retained for unforeseen risks and potential regulatory requirements under draft ECL floor guidelines.",
+      "asked_by": "Chintan, Autonomous"
+    },
+    {
+      "question": "Why did deposit market share moderate slightly this quarter?",
+      "answer": "The bank exercised disciplined pricing on non-retail bulk deposits while retail deposits grew to 83% of total. Period-end numbers fluctuate, but average deposit growth remained strong at ~15% YoY.",
+      "asked_by": "Kunal Shah, Citi Group"
+    },
+    {
+      "question": "What are the key success metrics post-merger and what is the trajectory for ROA?",
+      "answer": "Home loan TAT reduced to 2 days for salaried and 3 days for self-employed with expanded reach. Cross-sell rates on new mortgages: CASA ~98-99%, cards >14%, consumer durable mid-30s%, brokerage >15%. ROA has been steady between 1.80%-1.95%; long-term goal remains moving towards the upper end of 1.8%-2.2% as cost of funds improves.",
+      "asked_by": "Anand Swaminathan, BofA"
+    },
+    {
+      "question": "Are credit norms being relaxed for personal loans, and why is mortgage growth behind industry?",
+      "answer": "Underwriting standards for personal loans have not been diluted. In mortgages, the bank avoided irrational interest rate undercutting seen after RBI rate cuts, balancing profitability with market share. Gold loan yields remain rich and accretive.",
+      "asked_by": "Abhishek Murarka, HSBC"
+    },
+    {
+      "question": "Why are card receivables growth muted despite high card additions and spend growth?",
+      "answer": "Added 1-1.5 million cards in Q2. Revolve rates have remained low as spending is driven by transactor customers. The bank chose not to participate in non-lucrative e-commerce festive promotional spends.",
+      "asked_by": "Jayant, Axis Capital"
+    },
+    {
+      "question": "What is the status of performing NPAs from eHDFC and how do new RBI rules on cross-border M&A financing impact growth?",
+      "answer": "The 10 bps upgrade came from eHDFC performing NPAs. SME credit demand is strong. Draft RBI guidelines on cross-border M&A financing open up significant growth opportunities previously financed offshore or via NBFCs.",
+      "asked_by": "Ravi Purohit, SIMPL"
+    }
+  ],
+  "risks": [
+    "Short-term NIM compression due to front-loaded policy rate cuts impacting asset yields faster than liability repricing.",
+    "Irrational and uneven interest rate competition in the home loan segment by certain industry peers.",
+    "Potential higher buffer requirements or floor prescriptions from final ECL regulatory guidelines.",
+    "Global economic uncertainty arising from tariffs and immigration policy changes."
+  ],
+  "sentiment_score": 0.75,
+  "markdown_summary": "## TL;DR\n- **Loan & Deposit Acceleration:** Loan growth accelerated across segments; retail deposits reached 83% of total deposits with disciplined pricing on non-retail bulk deposits (average deposits grew ~15% YoY).\n- **Margin & Rate Cut Impact:** Net Interest Margin (NIM) compressed by 8 bps due to front-loading of asset-side interest rate cuts. Asset yield declined 30 bps in the quarter, while cost of funds improved 18–19 bps. Deposit repricing benefits expected to flow over 4–5 quarters (takes ~6 quarters for full TD repricing).\n- **Asset Quality & Provisioning:** Gross NPA improved by 10 bps (from 1.40% to 1.24%) driven by a one-off upgrade of a 2-year satisfactorily performing asset. Contingent provisions augmented by ~Rs 1,600 crore and general provisions by ~Rs 600 crore.\n- **Strategic Trajectory:** LDR expected to move below 90% (from ~96%). Loan growth target set at market level for FY26 and faster than market in FY27.\n\n## Management Commentary\n- **Macro Environment:** MD & CEO Sashidhar Jagdishan highlighted that while global markets remain volatile due to tariffs and immigration policies, domestic economic activity is strengthening due to tax cuts, GST rationalization, and upfront rate cuts.\n- **Merger Progress & Synergies:** Turnaround time for home loans reduced to 2 days for salaried customers and 3 days for self-employed. Significant cross-sell traction achieved: savings accounts attached at 98-99%, consumer durable loans at mid-30s%, credit cards at 14%+, and brokerage accounts at 15%+.\n- **Capital & Provisioning:** CET1 / Capital ratio maintained comfortably (~19.9%-20.0%). Q2 capital generation (60 bps) matched capital consumption (60 bps). Buffer retained for faster post-FY27 growth and potential regulatory/ECL requirement floors.\n\n## Guidance & Outlook\n- **Loan Growth:** Target to grow in line with system/market in FY26, and faster than system in FY27.\n- **LDR:** Glide path to bring LDR from ~96% down below 90% (85%-90% range).\n- **Margins & Cost of Funds:** NIM expected to show an upward bias exiting FY26 and over the next 6-12 months as time deposit repricing plays out over the next 4-5 quarters.\n- **ROA:** Aiming for positive bias in the 1.80%-1.95% band towards the upper end (1.8%-2.2%) medium to long term, driven by deposit mix shift and lower cost of funds.\n\n## Segment Performance\n- **Home Loans / Mortgages:** Extended to self-employed segment. Refrained from joining aggressive interest rate undercutting post-RBI rate cut.\n- **Personal / Unsecured Loans:** Steady growth without diluting underwriting standards.\n- **SME & Mid-Corporate:** Strong credit demand, ground-level positivity, stable asset quality.\n- **Gold Loans:** 5-6% QoQ growth with rich yields; fully collateralized exposures.\n- **Credit Cards:** Added 1.0–1.5 million cards in Q2. Muted card receivables growth due to low revolve rates and disciplined participation in low-yield festive e-commerce promotions.\n\n## Key Numbers\n- **NPA Level:** 1.24% (down 10 bps QoQ from 1.40%).\n- **Contingent Provisions Added:** ~Rs 1,600 crore.\n- **General Provisions Added:** ~Rs 600 crore (general provisions at 41 bps of loans vs 40 bps prior).\n- **Asset Yield Change:** -30 bps QoQ (-50 bps since Dec).\n- **Cost of Funds Change:** -18 to -19 bps QoQ.\n- **Average Deposit Growth:** ~15% YoY.\n- **Retail Deposit Proportion:** ~83%.\n- **Capital Generation / Consumption:** 60 bps / 60 bps.\n\n## Notable Q&A\n- **Mahrukh Adajania (Nuvama):** Clarification on NPA upgrade one-off and exit margin trajectory. (Srini: 10 bps upgrade was one-off; contingent provisions boosted by ~Rs 1.6k cr; cost of funds will take ~6 quarters to reprice).\n- **Chintan (Autonomous):** Capital surplus management and ECL draft guidelines. (Sashi/Srini: Capital needed for post-FY27 accelerated growth; ECL draft guidelines prescribe floor levels).\n- **Kunal Shah (Citi):** Lower deposit market share & bulk deposit approach. (Sashi/Srini: Disciplined bulk pricing; focus on average deposit growth of 15% YoY and retail proportion of 83%).\n- **Anand Swaminathan (BofA):** Merger synergies & ROA path. (Sashi/Kaizad/Srini: Home loan TAT down to 2-3 days, strong cross-sell; ROA target upper end of 1.8%-2.2%).\n- **Abhishek Murarka (HSBC):** Personal loan acceleration, mortgage pricing, gold loan yields. (Kaizad/Srini: Underwriting intact; mortgage rate sanity returning; gold yields rich).\n- **Jayant (Axis Capital):** Credit card growth vs spend mismatch. (Sashi/Srini: 1-1.5mn cards added; abstained from non-lucrative e-commerce festival promo spends).\n- **Ravi Purohit (SIMPL):** eHDFC NPA upgrade status & RBI cross-border M&A rules. (Srini/Kaizad: 10 bps upgrade was from eHDFC performing NPAs; cross-border M&A rules present good growth avenue).\n\n## Risks & Concerns\n- **Interest Rate Sensitivity:** Front-loaded asset repricing causing short-term NIM compression.\n- **Irrational Market Pricing:** Irrational rate competition in home loan segment by certain market peers.\n- **Regulatory Changes:** Draft ECL guidelines with floor limits potentially constraining provision releases or requiring higher capital buffers.\n- **Global Macro Uncertainty:** Global trade tariffs and immigration policy uncertainties posing macroeconomic headwinds."
+}
